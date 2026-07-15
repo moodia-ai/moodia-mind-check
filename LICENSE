@@ -1,0 +1,31 @@
+# License and Commercial Terms
+
+Copyright (c) Moodia.
+
+This repository contains the Moodia Medical Skill integration package.
+
+## Skill package
+
+Unless a specific marketplace requires a different license for distribution, the documentation and Skill files are provided for installation and integration with Moodia Medical API.
+
+You may install, copy, and use the Skill files to connect an authorized agent runtime to Moodia Medical API.
+
+## API access
+
+The Skill files do not grant free access to Moodia backend services.
+
+Live consultations, profile access, records, report generation, report view data, and related backend services require a valid Moodia Medical API Token and are subject to Moodia pricing, usage limits, and terms of service.
+
+## Restrictions
+
+You may not:
+
+- bypass Moodia authentication, billing, paid report unlocks, or access controls;
+- remove safety warnings in a way that misrepresents the Skill as direct medical diagnosis;
+- present agent-generated translations or summaries as official Moodia reports;
+- redistribute API tokens, credentials, or private user data;
+- use Moodia branding in a way that implies official partnership without permission.
+
+## Marketplace note
+
+Some marketplaces may require skills to be published under permissive terms. If publishing to such a marketplace, keep the Skill files minimal and enforce commercial access through Moodia API Token and backend billing.

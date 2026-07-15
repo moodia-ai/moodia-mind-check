@@ -1,0 +1,12 @@
+{
+  "name": "moodia-mind-check",
+  "description": "AI 心理状态评估 · Moodia Mind Check. 通过专业对话，帮助每个人更全面地了解自己的情绪与心理状态。Agent-native interface to Moodia's structured multi-turn mental-health assessment; the Skill never diagnoses — all workflow control, risk recognition, records and reports come from the Moodia backend.",
+  "version": "0.20.0",
+  "author": {
+    "name": "Moodia AI"
+  },
+  "homepage": "https://moodia.ai",
+  "repository": "https://github.com/moodia-ai/moodia-mind-check",
+  "license": "LicenseRef-Moodia-Commercial",
+  "keywords": ["mental-health", "assessment", "psychology", "dsm-5", "moodia", "心理评估", "心理健康"]
+}
