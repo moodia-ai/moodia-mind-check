@@ -8,7 +8,7 @@
       "name": "moodia-mind-check",
       "source": "./plugins/moodia-mind-check",
       "description": "AI 心理状态评估 · Moodia Mind Check — 在 Claude 里做一次结构化多轮心理健康评估，全程由 Moodia 后端驱动，从不自行诊断。",
-      "version": "0.20.0"
+      "version": "0.21.0"
     }
   ]
 }

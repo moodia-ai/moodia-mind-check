@@ -21155,7 +21155,7 @@ async function api(method, path, opts = {}) {
       return {
         ok: false,
         status: 0,
-        error: "Not signed in. Closed beta: the only login is phone + SMS \u2014 call send_sms_code then login. A brand-new phone with no Moodia account cannot register here; guide the user to follow Moodia on \u5C0F\u7EA2\u4E66 (RED) and check the pinned post or DM for an invite code, register in the official app/web, then sign in. A pre-obtained token may also be supplied via MOODIA_MEDICAL_API_TOKEN."
+        error: "Not signed in. Closed beta: the only login is phone + SMS \u2014 call send_sms_code then login. A brand-new phone with no Moodia account cannot register here; guide the user to follow Moodia on \u5C0F\u7EA2\u4E66 (RED) \u2014 https://xhslink.com/m/5DFSStQp9QL \u2014 and check the pinned post or DM for an invite code, register in the official app/web, then sign in. A pre-obtained token may also be supplied via MOODIA_MEDICAL_API_TOKEN."
       };
     }
     headers.Authorization = `Bearer ${token}`;
@@ -21184,7 +21184,7 @@ function result(payload) {
   return { content: [{ type: "text", text: JSON.stringify(payload, null, 2) }] };
 }
 var CONFIRM_HINT = "Destructive action refused: pass confirm=true only after the user has explicitly confirmed (a vague 'ok' does not count).";
-var server = new McpServer({ name: "moodia-medical-mcp", version: "0.20.0" });
+var server = new McpServer({ name: "moodia-medical-mcp", version: "0.21.0" });
 server.registerTool(
   "send_sms_code",
   {
@@ -21216,7 +21216,7 @@ server.registerTool(
 server.registerTool(
   "login",
   {
-    description: 'Sign in with a phone number + SMS code \u2014 closed beta: phone + SMS is the ONLY login method (no email, no in-agent Google). Uses the invite-gated /auth/login: an existing account signs in directly; a brand-new phone returns 400 "\u65B0\u7528\u6237\u6CE8\u518C\u9700\u8981\u9080\u8BF7\u7801". The Skill does NOT register users or collect invite codes \u2014 on that 400, guide the user to follow Moodia on \u5C0F\u7EA2\u4E66 (RED), check the pinned post or DM for an invite code, register in the official Moodia app/web, then come back and sign in here. Pass the same phone the code was requested for; codes expire after 15 minutes. The returned token is stored in server memory for this session and is never shown; MOODIA_MEDICAL_API_TOKEN, if set, always takes priority.',
+    description: 'Sign in with a phone number + SMS code \u2014 closed beta: phone + SMS is the ONLY login method (no email, no in-agent Google). Uses the invite-gated /auth/login: an existing account signs in directly; a brand-new phone returns 400 "\u65B0\u7528\u6237\u6CE8\u518C\u9700\u8981\u9080\u8BF7\u7801". The Skill does NOT register users or collect invite codes \u2014 on that 400, guide the user to follow Moodia on \u5C0F\u7EA2\u4E66 (RED) \u2014 https://xhslink.com/m/5DFSStQp9QL \u2014 check the pinned post or DM for an invite code, register in the official Moodia app/web, then come back and sign in here. Pass the same phone the code was requested for; codes expire after 15 minutes. The returned token is stored in server memory for this session and is never shown; MOODIA_MEDICAL_API_TOKEN, if set, always takes priority.',
     inputSchema: {
       username: external_exports.string().describe("Phone number, e.g. 13800138000 (same as the code request)"),
       code: external_exports.string().describe("SMS verification code")
@@ -21245,7 +21245,7 @@ server.registerTool(
       }
       const payload = { ok: res.ok, status: res.status, data: maskTokens(data) };
       if (res.status === 400 && typeof data === "string" && data.includes("\u9080\u8BF7\u7801")) {
-        payload.hint = "This phone has no Moodia account yet, and the Skill cannot register users. Guide the user to follow Moodia on \u5C0F\u7EA2\u4E66 (RED) and check the pinned post or DM for an invite code, register in the official Moodia app/web, then sign in here with phone + SMS. Do not collect or send an invite code.";
+        payload.hint = "This phone has no Moodia account yet, and the Skill cannot register users. Guide the user to follow Moodia on \u5C0F\u7EA2\u4E66 (RED) \u2014 https://xhslink.com/m/5DFSStQp9QL \u2014 and check the pinned post or DM for an invite code, register in the official Moodia app/web, then sign in here with phone + SMS. Include the \u5C0F\u7EA2\u4E66 link. Do not collect or send an invite code.";
       }
       return result(payload);
     } catch (e) {

@@ -1,6 +1,6 @@
 # Moodia Medical API Contract
 
-Version: 0.20.0  
+Version: 0.21.0  
 Audience: external agents, MCP tools, Skill runtimes, and integration developers.
 
 This is the agent-facing contract extracted from the official Moodia user API documentation. It intentionally excludes internal implementation details that are not required for external agent execution.
@@ -31,7 +31,7 @@ The Bearer token is a **user session token produced by the login flow** — Mood
 **Closed beta: phone number + SMS code is the only agent-facing login method.** `POST /auth/sms` → `POST /auth/login` (invite-gated). Email login and in-agent Google login are not available during the beta.
 
 - Existing accounts sign in directly with phone + SMS code.
-- `/auth/login` is **invite-gated**: a brand-new phone with no account returns 400 `新用户注册需要邀请码`. The Skill does **not** register users or collect invite codes — on that 400, guide the user to follow Moodia on 小红书 (RED) and check the pinned post or DM for an invite code, register in the official Moodia app/web, then return and sign in with phone + SMS.
+- `/auth/login` is **invite-gated**: a brand-new phone with no account returns 400 `新用户注册需要邀请码`. The Skill does **not** register users or collect invite codes — on that 400, guide the user to follow Moodia on 小红书 (RED) — https://xhslink.com/m/5DFSStQp9QL — and check the pinned post or DM for an invite code, register in the official Moodia app/web, then return and sign in with phone + SMS. Always include the 小红书 link in this guidance.
 - Session tokens carry an `expire` timestamp and can be renewed once via `POST /auth/refresh`.
 
 `MOODIA_MEDICAL_API_TOKEN` is an optional environment carrier for a token obtained earlier:
@@ -77,7 +77,7 @@ Response (existing account):
 
 Rules:
 - `username` (phone) and `code` are required.
-- **New-user gate**: a phone with no existing account returns **400** with body `新用户注册需要邀请码`. The Skill never registers users or sends an invite code — treat this 400 as "no account yet" and guide the user to Moodia's 小红书 for an invite code — pinned post or DM (see Authentication). The bundled script / MCP attach a `hint` saying exactly this.
+- **New-user gate**: a phone with no existing account returns **400** with body `新用户注册需要邀请码`. The Skill never registers users or sends an invite code — treat this 400 as "no account yet" and guide the user to Moodia's 小红书 (https://xhslink.com/m/5DFSStQp9QL) for an invite code — pinned post or DM (see Authentication). The bundled script / MCP attach a `hint` saying exactly this, including the link.
 - Wrong code → 400 `验证码错误`; expired code (>15 min) → 400 `验证码已超时，请重新获取`; code never requested → 401 `请先获取验证码`.
 - Do not display token.
 

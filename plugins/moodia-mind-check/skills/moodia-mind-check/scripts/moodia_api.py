@@ -159,9 +159,10 @@ def response_hint(cmd, ok, status, data):
     """
     if cmd == "login" and status == 400 and isinstance(data, str) and "邀请码" in data:
         return ("This phone has no Moodia account yet, and the Skill cannot register users. "
-                "Guide the user to follow Moodia on 小红书 (RED) and check the pinned post or "
-                "send a DM to get an invite code, register in the official Moodia app/web with it, "
-                "then come back and sign in here with phone + SMS. Do not collect or send an invite code.")
+                "Guide the user to follow Moodia on 小红书 (RED) — https://xhslink.com/m/5DFSStQp9QL — "
+                "and check the pinned post or send a DM to get an invite code, register in the official "
+                "Moodia app/web with it, then come back and sign in here with phone + SMS. Include the "
+                "小红书 link. Do not collect or send an invite code.")
     if cmd == "get_report_price" and ok and isinstance(data, dict):
         if data.get("available") is False and data.get("reason") == "type":
             return ("No purchase needed: this account type (Pro/test) already has full-report access. "

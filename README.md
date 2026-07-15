@@ -26,9 +26,10 @@ Installing is free. A live assessment needs a signed-in Moodia account.
 
 - **Closed beta: phone number + SMS code only.** A brand-new phone with no account
   returns `新用户注册需要邀请码`.
-- **No account?** Follow Moodia on 小红书 (RED), **check the pinned post or send a DM to
-  get an invite code**, register in the official Moodia app/web, then come back and sign
-  in with phone + SMS. The Skill never registers users or collects invite codes.
+- **No account?** Follow Moodia on 小红书 (RED) — https://xhslink.com/m/5DFSStQp9QL —
+  **check the pinned post or send a DM to get an invite code**, register in the official
+  Moodia app/web, then come back and sign in with phone + SMS. The Skill never registers
+  users or collects invite codes.
 - Already have a token? Set `MOODIA_MEDICAL_API_TOKEN` in the environment to skip login.
 
 ## What you get
@@ -51,7 +52,7 @@ Installing is free. A live assessment needs a signed-in Moodia account.
 ```
 .claude-plugin/marketplace.json          # marketplace "moodia"
 plugins/moodia-mind-check/
-  .claude-plugin/plugin.json             # plugin "moodia-mind-check" v0.20.0
+  .claude-plugin/plugin.json             # plugin "moodia-mind-check" v0.21.0
   skills/moodia-mind-check/              # SKILL.md + API_CONTRACT.md + scripts + tests
   mcp/moodia-mind-check-mcp.mjs          # self-contained MCP server (node, no deps)
   .mcp.json                              # wires the MCP server via ${CLAUDE_PLUGIN_ROOT}
